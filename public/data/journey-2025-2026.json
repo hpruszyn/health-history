@@ -1,9 +1,11 @@
 {
   "meta": {
-    "snapshotDate": "2026-11-26",
+    "snapshotDate": "2026-11-30",
     "source": "Static public snapshot exported from private Supabase data.",
-    "measurementCount": 318,
-    "status": "ongoing"
+    "measurementCount": 321,
+    "status": "complete",
+    "periodStart": "2025-12-01",
+    "periodEnd": "2026-11-30"
   },
   "person": {
     "heightCm": 192
@@ -11,11 +13,11 @@
   "summary": {
     "startDate": "2025-12-01",
     "startWeightKg": 108,
-    "currentDate": "2026-11-26",
-    "currentWeightKg": 89.5,
-    "currentBmi": 24.3,
-    "changeKg": -18.5,
-    "durationDays": 360,
+    "currentDate": "2026-11-30",
+    "currentWeightKg": 90,
+    "currentBmi": 24.4,
+    "changeKg": -18,
+    "durationDays": 365,
     "bmi25WeightKg": 92.16,
     "firstNormalBmiDate": "2026-09-26",
     "minimumWeightKg": 89.5,
@@ -1437,41 +1439,196 @@
       "kg": 92.5,
       "kind": "measurement"
     },
-    { "date": "2026-10-12", "kg": 92.7, "kind": "measurement" },
-    { "date": "2026-10-14", "kg": 92, "kind": "measurement" },
-    { "date": "2026-10-16", "kg": 92.2, "kind": "measurement" },
-    { "date": "2026-10-17", "kg": 91.5, "kind": "measurement" },
-    { "date": "2026-10-18", "kg": 92, "kind": "measurement" },
-    { "date": "2026-10-19", "kg": 91.9, "kind": "measurement" },
-    { "date": "2026-10-20", "kg": 91.5, "kind": "measurement" },
-    { "date": "2026-10-21", "kg": 91.6, "kind": "measurement" },
-    { "date": "2026-10-22", "kg": 91.5, "kind": "measurement" },
-    { "date": "2026-10-24", "kg": 92, "kind": "measurement" },
-    { "date": "2026-10-25", "kg": 91.4, "kind": "measurement" },
-    { "date": "2026-10-26", "kg": 91.3, "kind": "measurement" },
-    { "date": "2026-10-27", "kg": 91.4, "kind": "measurement" },
-    { "date": "2026-10-28", "kg": 91.7, "kind": "measurement" },
-    { "date": "2026-10-29", "kg": 91.3, "kind": "measurement" },
-    { "date": "2026-11-03", "kg": 92.7, "kind": "measurement" },
-    { "date": "2026-11-04", "kg": 92.6, "kind": "measurement" },
-    { "date": "2026-11-05", "kg": 92.2, "kind": "measurement" },
-    { "date": "2026-11-07", "kg": 91.9, "kind": "measurement" },
-    { "date": "2026-11-08", "kg": 92.8, "kind": "measurement" },
-    { "date": "2026-11-09", "kg": 92.1, "kind": "measurement" },
-    { "date": "2026-11-10", "kg": 91.6, "kind": "measurement" },
-    { "date": "2026-11-11", "kg": 92.4, "kind": "measurement" },
-    { "date": "2026-11-14", "kg": 92, "kind": "measurement" },
-    { "date": "2026-11-15", "kg": 92.6, "kind": "measurement" },
-    { "date": "2026-11-16", "kg": 93.8, "kind": "measurement" },
-    { "date": "2026-11-17", "kg": 92.7, "kind": "measurement" },
-    { "date": "2026-11-18", "kg": 92.3, "kind": "measurement" },
-    { "date": "2026-11-20", "kg": 91.1, "kind": "measurement" },
-    { "date": "2026-11-21", "kg": 90.6, "kind": "measurement" },
-    { "date": "2026-11-22", "kg": 90.9, "kind": "measurement" },
-    { "date": "2026-11-23", "kg": 90.1, "kind": "measurement" },
-    { "date": "2026-11-24", "kg": 89.5, "kind": "minimum" },
-    { "date": "2026-11-25", "kg": 89.9, "kind": "measurement" },
-    { "date": "2026-11-26", "kg": 89.5, "kind": "current" }
+    {
+      "date": "2026-10-12",
+      "kg": 92.7,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-14",
+      "kg": 92,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-16",
+      "kg": 92.2,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-17",
+      "kg": 91.5,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-18",
+      "kg": 92,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-19",
+      "kg": 91.9,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-20",
+      "kg": 91.5,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-21",
+      "kg": 91.6,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-22",
+      "kg": 91.5,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-24",
+      "kg": 92,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-25",
+      "kg": 91.4,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-26",
+      "kg": 91.3,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-27",
+      "kg": 91.4,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-28",
+      "kg": 91.7,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-10-29",
+      "kg": 91.3,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-03",
+      "kg": 92.7,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-04",
+      "kg": 92.6,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-05",
+      "kg": 92.2,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-07",
+      "kg": 91.9,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-08",
+      "kg": 92.8,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-09",
+      "kg": 92.1,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-10",
+      "kg": 91.6,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-11",
+      "kg": 92.4,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-14",
+      "kg": 92,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-15",
+      "kg": 92.6,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-16",
+      "kg": 93.8,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-17",
+      "kg": 92.7,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-18",
+      "kg": 92.3,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-20",
+      "kg": 91.1,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-21",
+      "kg": 90.6,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-22",
+      "kg": 90.9,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-23",
+      "kg": 90.1,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-24",
+      "kg": 89.5,
+      "kind": "minimum"
+    },
+    {
+      "date": "2026-11-25",
+      "kg": 89.9,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-26",
+      "kg": 89.5,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-28",
+      "kg": 90.3,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-29",
+      "kg": 90.7,
+      "kind": "measurement"
+    },
+    {
+      "date": "2026-11-30",
+      "kg": 90,
+      "kind": "current"
+    }
   ],
   "stageTwo": {
     "goalRules": {
@@ -1482,26 +1639,289 @@
         "file": "lib/healthy-ranges.ts",
         "commit": "d14ae3da770c38a9fbcf50abdd4af9972c2187f5"
       },
-      "waistToHeight": { "targetRatioExclusive": 0.5, "maximumApplicableBmiExclusive": 35 },
-      "bodyFat": { "sex": "male", "ageBand": [20, 39], "minPctInclusive": 8, "maxPctInclusive": 20 }
+      "waistToHeight": {
+        "targetRatioExclusive": 0.5,
+        "maximumApplicableBmiExclusive": 35
+      },
+      "bodyFat": {
+        "sex": "male",
+        "ageBand": [
+          20,
+          39
+        ],
+        "minPctInclusive": 8,
+        "maxPctInclusive": 20
+      }
     },
-    "date": "2026-11-26",
-    "weightKg": 89.5,
+    "date": "2026-11-30",
+    "weightKg": 90,
     "waistCm": 97,
     "waistDate": "2026-11-23",
-    "bodyFatPct": 24.5,
-    "bodyFatDate": "2026-11-26",
+    "bodyFatPct": 24.6,
+    "bodyFatDate": "2026-11-30",
     "waist": [
-      { "date": "2026-09-19", "cm": 100 }, { "date": "2026-09-22", "cm": 101 },
-      { "date": "2026-09-26", "cm": 99 }, { "date": "2026-10-01", "cm": 100 },
-      { "date": "2026-10-04", "cm": 99.5 }, { "date": "2026-10-29", "cm": 99 },
-      { "date": "2026-11-09", "cm": 98.5 }, { "date": "2026-11-14", "cm": 98.5 },
-      { "date": "2026-11-23", "cm": 97 }
+      {
+        "date": "2026-09-19",
+        "cm": 100
+      },
+      {
+        "date": "2026-09-22",
+        "cm": 101
+      },
+      {
+        "date": "2026-09-26",
+        "cm": 99
+      },
+      {
+        "date": "2026-10-01",
+        "cm": 100
+      },
+      {
+        "date": "2026-10-04",
+        "cm": 99.5
+      },
+      {
+        "date": "2026-10-29",
+        "cm": 99
+      },
+      {
+        "date": "2026-11-09",
+        "cm": 98.5
+      },
+      {
+        "date": "2026-11-14",
+        "cm": 98.5
+      },
+      {
+        "date": "2026-11-23",
+        "cm": 97
+      }
     ],
     "bodyFat": [
-      { "date": "2026-09-19", "pct": 26.1 }, { "date": "2026-09-20", "pct": 26.1 }, { "date": "2026-09-21", "pct": 26.1 }, { "date": "2026-09-22", "pct": 26.1 }, { "date": "2026-09-24", "pct": 26.1 }, { "date": "2026-09-25", "pct": 25.9 }, { "date": "2026-09-26", "pct": 25.6 }, { "date": "2026-09-27", "pct": 26 }, { "date": "2026-09-28", "pct": 26.3 }, { "date": "2026-09-29", "pct": 26 }, { "date": "2026-09-30", "pct": 26 },
-      { "date": "2026-10-01", "pct": 26 }, { "date": "2026-10-03", "pct": 25.7 }, { "date": "2026-10-04", "pct": 25.7 }, { "date": "2026-10-05", "pct": 26 }, { "date": "2026-10-06", "pct": 25.7 }, { "date": "2026-10-07", "pct": 25.8 }, { "date": "2026-10-08", "pct": 25.5 }, { "date": "2026-10-10", "pct": 25.5 }, { "date": "2026-10-11", "pct": 25.8 }, { "date": "2026-10-12", "pct": 25.6 }, { "date": "2026-10-14", "pct": 25.6 }, { "date": "2026-10-16", "pct": 25.7 }, { "date": "2026-10-17", "pct": 25.3 }, { "date": "2026-10-18", "pct": 25.5 }, { "date": "2026-10-19", "pct": 25.5 }, { "date": "2026-10-20", "pct": 25.4 }, { "date": "2026-10-21", "pct": 25.4 }, { "date": "2026-10-22", "pct": 25.4 }, { "date": "2026-10-24", "pct": 25.4 }, { "date": "2026-10-25", "pct": 25.2 }, { "date": "2026-10-26", "pct": 25.1 }, { "date": "2026-10-27", "pct": 25.4 }, { "date": "2026-10-28", "pct": 25.4 }, { "date": "2026-10-29", "pct": 25.3 },
-      { "date": "2026-11-03", "pct": 25.6 }, { "date": "2026-11-04", "pct": 25.9 }, { "date": "2026-11-05", "pct": 25.6 }, { "date": "2026-11-07", "pct": 25.5 }, { "date": "2026-11-08", "pct": 26 }, { "date": "2026-11-09", "pct": 25.7 }, { "date": "2026-11-10", "pct": 25.4 }, { "date": "2026-11-11", "pct": 25.7 }, { "date": "2026-11-14", "pct": 25.6 }, { "date": "2026-11-15", "pct": 25.6 }, { "date": "2026-11-16", "pct": 26 }, { "date": "2026-11-17", "pct": 25.8 }, { "date": "2026-11-18", "pct": 25.8 }, { "date": "2026-11-20", "pct": 25.3 }, { "date": "2026-11-21", "pct": 25.1 }, { "date": "2026-11-23", "pct": 24.8 }, { "date": "2026-11-24", "pct": 24.6 }, { "date": "2026-11-25", "pct": 24.7 }, { "date": "2026-11-26", "pct": 24.5 }
+      {
+        "date": "2026-09-19",
+        "pct": 26.1
+      },
+      {
+        "date": "2026-09-20",
+        "pct": 26.1
+      },
+      {
+        "date": "2026-09-21",
+        "pct": 26.1
+      },
+      {
+        "date": "2026-09-22",
+        "pct": 26.1
+      },
+      {
+        "date": "2026-09-24",
+        "pct": 26.1
+      },
+      {
+        "date": "2026-09-25",
+        "pct": 25.9
+      },
+      {
+        "date": "2026-09-26",
+        "pct": 25.6
+      },
+      {
+        "date": "2026-09-27",
+        "pct": 26
+      },
+      {
+        "date": "2026-09-28",
+        "pct": 26.3
+      },
+      {
+        "date": "2026-09-29",
+        "pct": 26
+      },
+      {
+        "date": "2026-09-30",
+        "pct": 26
+      },
+      {
+        "date": "2026-10-01",
+        "pct": 26
+      },
+      {
+        "date": "2026-10-03",
+        "pct": 25.7
+      },
+      {
+        "date": "2026-10-04",
+        "pct": 25.7
+      },
+      {
+        "date": "2026-10-05",
+        "pct": 26
+      },
+      {
+        "date": "2026-10-06",
+        "pct": 25.7
+      },
+      {
+        "date": "2026-10-07",
+        "pct": 25.8
+      },
+      {
+        "date": "2026-10-08",
+        "pct": 25.5
+      },
+      {
+        "date": "2026-10-10",
+        "pct": 25.5
+      },
+      {
+        "date": "2026-10-11",
+        "pct": 25.8
+      },
+      {
+        "date": "2026-10-12",
+        "pct": 25.6
+      },
+      {
+        "date": "2026-10-14",
+        "pct": 25.6
+      },
+      {
+        "date": "2026-10-16",
+        "pct": 25.7
+      },
+      {
+        "date": "2026-10-17",
+        "pct": 25.3
+      },
+      {
+        "date": "2026-10-18",
+        "pct": 25.5
+      },
+      {
+        "date": "2026-10-19",
+        "pct": 25.5
+      },
+      {
+        "date": "2026-10-20",
+        "pct": 25.4
+      },
+      {
+        "date": "2026-10-21",
+        "pct": 25.4
+      },
+      {
+        "date": "2026-10-22",
+        "pct": 25.4
+      },
+      {
+        "date": "2026-10-24",
+        "pct": 25.4
+      },
+      {
+        "date": "2026-10-25",
+        "pct": 25.2
+      },
+      {
+        "date": "2026-10-26",
+        "pct": 25.1
+      },
+      {
+        "date": "2026-10-27",
+        "pct": 25.4
+      },
+      {
+        "date": "2026-10-28",
+        "pct": 25.4
+      },
+      {
+        "date": "2026-10-29",
+        "pct": 25.3
+      },
+      {
+        "date": "2026-11-03",
+        "pct": 25.6
+      },
+      {
+        "date": "2026-11-04",
+        "pct": 25.9
+      },
+      {
+        "date": "2026-11-05",
+        "pct": 25.6
+      },
+      {
+        "date": "2026-11-07",
+        "pct": 25.5
+      },
+      {
+        "date": "2026-11-08",
+        "pct": 26
+      },
+      {
+        "date": "2026-11-09",
+        "pct": 25.7
+      },
+      {
+        "date": "2026-11-10",
+        "pct": 25.4
+      },
+      {
+        "date": "2026-11-11",
+        "pct": 25.7
+      },
+      {
+        "date": "2026-11-14",
+        "pct": 25.6
+      },
+      {
+        "date": "2026-11-15",
+        "pct": 25.6
+      },
+      {
+        "date": "2026-11-16",
+        "pct": 26
+      },
+      {
+        "date": "2026-11-17",
+        "pct": 25.8
+      },
+      {
+        "date": "2026-11-18",
+        "pct": 25.8
+      },
+      {
+        "date": "2026-11-20",
+        "pct": 25.3
+      },
+      {
+        "date": "2026-11-21",
+        "pct": 25.1
+      },
+      {
+        "date": "2026-11-23",
+        "pct": 24.8
+      },
+      {
+        "date": "2026-11-24",
+        "pct": 24.6
+      },
+      {
+        "date": "2026-11-25",
+        "pct": 24.7
+      },
+      {
+        "date": "2026-11-26",
+        "pct": 24.5
+      },
+      {
+        "date": "2026-11-28",
+        "pct": 24.9
+      },
+      {
+        "date": "2026-11-30",
+        "pct": 24.6
+      }
     ],
     "benchPress": [
       {
@@ -1549,10 +1969,26 @@
         "kg": 59.5,
         "reps": 8
       },
-      { "date": "2026-10-12", "kg": 59.5, "reps": 8 },
-      { "date": "2026-10-19", "kg": 61, "reps": 6 },
-      { "date": "2026-10-23", "kg": 61, "reps": 8 },
-      { "date": "2026-10-26", "kg": 61, "reps": 8 }
+      {
+        "date": "2026-10-12",
+        "kg": 59.5,
+        "reps": 8
+      },
+      {
+        "date": "2026-10-19",
+        "kg": 61,
+        "reps": 6
+      },
+      {
+        "date": "2026-10-23",
+        "kg": 61,
+        "reps": 8
+      },
+      {
+        "date": "2026-10-26",
+        "kg": 61,
+        "reps": 8
+      }
     ],
     "latestBenchPress": {
       "loadKg": 61,

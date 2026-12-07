@@ -10,7 +10,7 @@ const stages = [1, 2] as const;
   {stages.map((item) => <a href={stageHref(base, lang, item)} aria-current={stage === item ? "page" : undefined}>
     <span class="stage-number" aria-hidden="true">0{item}</span>
     <span class="stage-nav-copy">
-      <span class="stage-nav-label">{isPL ? `Etap ${item}` : `Stage ${item}`} <span aria-hidden="true">{stage === item ? "·" : "↗"}</span></span>
+      <span class="stage-nav-label">{isPL ? `Etap ${item} · ${item === 1 ? "zamknięty" : "w toku"}` : `Stage ${item} · ${item === 1 ? "complete" : "in progress"}`} <span aria-hidden="true">{stage === item ? "·" : "↗"}</span></span>
       <strong>{isPL ? (item === 1 ? "Waga i BMI" : "Pas, tłuszcz i siła") : (item === 1 ? "Weight & BMI" : "Waist, body fat & strength")}</strong>
       <span class="stage-nav-period">{stagePeriod(lang, item)}</span>
     </span>

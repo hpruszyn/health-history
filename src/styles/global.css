@@ -76,6 +76,25 @@
 .editorial-link{display:inline-flex;align-items:center;gap:24px;padding:12px 0;border-bottom:1px solid currentColor;text-decoration:none;font-size:17px;font-weight:500;color:var(--ink)}
 .editorial-link span{transition:transform .2s}.editorial-link:hover span{transform:translate(3px,-3px)}
 .previous-stage{padding:48px 0 64px}.previous-stage p{color:var(--muted);font-size:15px}
+.annual-afterword{display:grid;grid-template-columns:1fr 2fr;gap:40px;max-width:980px;margin-top:44px;padding-top:30px;border-top:1px solid #becdd2}
+.annual-afterword p{margin:0;font-size:16px;line-height:1.75}
+.annual-afterword .annual-afterword-label{max-width:23ch;font-size:15px;font-weight:600;line-height:1.55}
+.measurement-details{margin-top:30px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.measurement-details summary{padding:18px 0;min-height:60px;font-size:16px;font-weight:500;cursor:pointer}
+.measurement-details summary::marker{color:var(--blue)}
+.measurement-details summary:hover{color:var(--blue)}
+.measurement-details-intro{display:flex;align-items:flex-start;justify-content:space-between;gap:35px;padding:8px 0 26px}
+.measurement-details-intro p{max-width:70ch;margin:0;font-size:14px;color:var(--muted)}
+.measurement-details-intro .editorial-link{flex-shrink:0;padding:4px 0 10px;min-height:44px;font-size:14px;gap:14px}
+.measurement-table-scroll{max-height:380px;overflow:auto;overscroll-behavior:contain;margin-bottom:24px;scrollbar-color:#879ba5 transparent}
+.measurement-table{width:100%;border-collapse:separate;border-spacing:0;font-size:14px;font-variant-numeric:tabular-nums}
+.measurement-table th,.measurement-table td{text-align:right;padding:12px 20px;border-bottom:1px solid var(--line)}
+.measurement-table th:first-child{text-align:left;padding-left:4px}
+.measurement-table thead th{position:sticky;top:0;background:var(--paper);font-weight:600;box-shadow:0 1px 0 var(--line);z-index:1}
+.measurement-table tbody th{font-weight:400}
+.measurement-table tbody tr:nth-child(even){background:#e8eef044}
+.measurement-table tbody tr:last-child>*{border-bottom:0}
+.measurement-details summary:focus-visible,.measurement-table-scroll:focus-visible{outline:2px solid var(--blue);outline-offset:5px}
 @media(max-width:1000px){.stage-two-lead{gap:32px}.stage-nav-copy strong{font-size:16px}}
 @media(max-width:700px){
 .stage-kicker{display:block;margin-bottom:22px;font-size:12px}.stage-kicker span{display:block;margin-top:5px}
@@ -83,4 +102,6 @@
 .stage-number{font-size:30px}.stage-nav-copy{gap:5px}.stage-nav-copy strong{font-size:14px;line-height:1.4}.stage-nav-label{font-size:11px}.stage-nav-period{font-size:11px;line-height:1.5}
 .stage-two-hero{padding-bottom:28px}.stage-two-lead{grid-template-columns:1fr;margin:30px auto;gap:24px}.chapter-numeral{font-size:90px}.stage-two-lead p{font-size:16px;line-height:1.65}
 .goals-heading{margin-top:60px}.stage-two-page .stage-two-snapshot{margin-top:32px}.next-stage-preview{padding:50px 0}.editorial-link{font-size:16px;gap:14px}
+.annual-afterword{grid-template-columns:1fr;gap:14px;margin-top:32px;padding-top:24px}.annual-afterword .annual-afterword-label{max-width:none}.annual-afterword p{font-size:15px}
+.measurement-details summary{font-size:15px;line-height:1.6}.measurement-details-intro{display:block;padding-bottom:22px}.measurement-details-intro .editorial-link{margin-top:14px}.measurement-table-scroll{max-height:340px}.measurement-table th,.measurement-table td{padding:12px 10px}.measurement-table{font-size:13px}.chart-note{font-size:14px}.landscape-status,.landscape-status time{font-size:12px}
 }

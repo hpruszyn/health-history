@@ -25,7 +25,7 @@ const formatLongDate = (date: string) => new Intl.DateTimeFormat(locale, { day: 
 const snapshotDate = formatLongDate(journey.summary.currentDate);
 const waistDate = formatLongDate(journey.stageTwo.waistDate);
 const benchDate = formatLongDate(journey.stageTwo.latestBenchPress.date);
-const title = isPL ? "Etap 2: pas, tłuszcz i siła — zapowiedź kolejnego roku" : "Stage 2: waist, body fat and strength — a preview of the next year";
+const title = isPL ? "Etap 2: pas, tłuszcz i siła — punkt wyjścia na drugi rok" : "Stage 2: waist, body fat and strength — the baseline for year two";
 const description = isPL ? "Kolejny rok mojej drogi do formy: od 1 grudnia 2026 do 30 listopada 2027. Cele i pomiary zebrane przed startem." : "The next year of my fitness journey: December 1st, 2026 to November 30th, 2027. Goals and measurements recorded before the start.";
 ---
 <BaseLayout lang={lang} stage={2} title={title} description={description}>
@@ -33,12 +33,12 @@ const description = isPL ? "Kolejny rok mojej drogi do formy: od 1 grudnia 2026 
   <main id="main">
     <section class="hero stage-two-hero" id="top">
       <div class="hero-story"><div class="hero-copy">
-        <p class="stage-kicker">{isPL ? "Etap 2 · Zapowiedź" : "Stage 2 · Preview"}<span>{stagePeriod(lang, 2)}</span></p>
+        <p class="stage-kicker">{isPL ? "Etap 2 · Drugi rok" : "Stage 2 · Year two"}<span>{stagePeriod(lang, 2)}</span></p>
         <h1>{isPL ? <>Mniej tłuszczu.<br/><em>Więcej siły.</em></> : <>Less fat.<br/><em>More strength.</em></>}</h1>
       </div></div>
       <div class="stage-two-lead"><span class="chapter-numeral" aria-hidden="true">02</span><div>
         <p>{isPL ? "Kiedyś byłem nie tylko lżejszy. Byłem też silny. Po roku skupionym na wadze i BMI chcę popracować nad tym, czego sama waga nie opowiada." : "I used to be not only lighter, but strong. After a year focused on weight and BMI, I want to work on what the scale alone doesn’t tell me."}</p>
-        <p>{isPL ? "Ten etap jeszcze się nie zaczął. Poniżej są cele oraz prawdziwe pomiary zebrane przed startem. Następny rok dopiero pokaże, co z tego wyjdzie." : "This stage hasn’t started yet. Below are the goals and real measurements recorded before the start. The next year will show what comes of it."}</p>
+        <p>{isPL ? "Drugi etap zaczął się 1 grudnia 2026. Poniżej zapisuję cele i pomiary z końcówki pierwszego etapu. To punkt wyjścia. Kolejny rok pokaże, co z tego wyjdzie." : "Stage two began on December 1st, 2026. Below are my goals and measurements from the end of stage one. This is the baseline. The next year will show what comes of it."}</p>
       </div></div>
       <StageNavigation lang={lang} stage={2} />
       <a class="scroll-cue" href="#baseline"><span>{isPL ? "Zobacz punkt wyjścia" : "See the baseline"}</span><span aria-hidden="true">↓</span></a>
@@ -47,7 +47,7 @@ const description = isPL ? "Kolejny rok mojej drogi do formy: od 1 grudnia 2026 
       <div class="baseline-heading" id="baseline">
         <span class="eyebrow">{isPL ? "Przed startem · zapisane pomiary" : "Before the start · recorded measurements"}</span>
         <h2>{isPL ? "Nie zaczynam od pustej kartki." : "I’m not starting with a blank page."}</h2>
-        <p>{isPL ? "Te dane zebrałem jeszcze w pierwszym etapie. Pokazuję je jako punkt odniesienia przed kolejnym rokiem, nie jako wyniki etapu drugiego. Właściwy pomiar startowy uzupełnię po 1 grudnia 2026." : "I collected these data during stage one. They are a reference ahead of the next year, not stage-two results. I’ll add the actual starting measurements after December 1st, 2026."}</p>
+        <p>{isPL ? "Te dane zebrałem jeszcze w pierwszym etapie. To ostatnie dostępne pomiary przed 1 grudnia 2026, każdy z własną datą. Do nich będę odnosił kolejne wyniki." : "I collected these data during stage one. These are the latest available measurements before December 1st, 2026, each with its own date. They will be the reference for later results."}</p>
       </div>
       <div class="stage-two-snapshot">
         <div><span>{isPL ? "waga" : "weight"}</span><strong>{currentWeight}<small> kg</small></strong></div>
@@ -63,7 +63,7 @@ const description = isPL ? "Kolejny rok mojej drogi do formy: od 1 grudnia 2026 
         <article><h3>{isPL ? "Tkanka tłuszczowa" : "Body fat"}</h3><p>{isPL ? `Zakres ${bodyFatRange} według reguł aplikacji dla mężczyzn w mojej obecnej grupie wieku: ${goalRules.bodyFat.ageBand.join("–")} lat.` : `A range of ${bodyFatRange} under the app’s rules for men in my current age group: ${goalRules.bodyFat.ageBand.join("–")}.`}</p></article>
         <article><h3>{isPL ? "Siła" : "Strength"}</h3><p>{isPL ? "Wycisnąć leżąc własną masę ciała: jedno powtórzenie, jeden uczciwy 1RM." : "Bench press my own body weight: one repetition, one honest 1RM."}</p></article>
       </div>
-      <p class="snapshot-note goal-rules-note">{isPL ? `Progi według reguł aplikacji i mojego profilu z ${formatLongDate(goalRules.profileAsOf)}. Zakres tłuszczu zależy od wieku — sprawdzę go ponownie na starcie etapu. To moje cele w tym projekcie.` : `Thresholds follow the app’s rules and my profile as of ${formatLongDate(goalRules.profileAsOf)}. The body-fat range depends on age — I’ll check it again at the start of this stage. These are my goals for this project.`}</p>
+      <p class="snapshot-note goal-rules-note">{isPL ? `Progi według reguł aplikacji i mojego profilu z ${formatLongDate(goalRules.profileAsOf)}. Zakres tłuszczu zależy od wieku i wymaga aktualizacji wraz ze zmianą grupy wieku. To moje cele w tym projekcie.` : `Thresholds follow the app’s rules and my profile as of ${formatLongDate(goalRules.profileAsOf)}. The body-fat range depends on age and needs updating when the age group changes. These are my goals for this project.`}</p>
       <div class="training-approach">
         <div>
           <h2>{isPL ? "Jedno ćwiczenie na początek" : "One exercise to begin"}</h2>
@@ -76,9 +76,9 @@ const description = isPL ? "Kolejny rok mojej drogi do formy: od 1 grudnia 2026 
       <div class="next-report">
         <h2>{isPL ? "Plan, nie obietnica" : "A plan, not a promise"}</h2>
         {isPL ? (
-          <p>Drugi etap zaczyna się 1 grudnia 2026 i potrwa rok. Nie wiem jeszcze, co uda mi się osiągnąć. Mam cele i zapisany punkt odniesienia. Po tym roku opiszę, co zadziałało, co nie i dlaczego. Jeśli wydarzy się coś wartego wcześniejszej aktualizacji — napiszę wcześniej.</p>
+          <p>Drugi etap zaczął się 1 grudnia 2026 i potrwa do 30 listopada 2027. Nie wiem jeszcze, co uda mi się osiągnąć. Mam cele i zapisany punkt odniesienia. Po tym roku opiszę, co zadziałało, co nie i dlaczego. Jeśli wydarzy się coś wartego wcześniejszej aktualizacji — napiszę wcześniej.</p>
         ) : (
-          <p>Stage two starts on December 1st, 2026 and lasts a year. I don’t yet know what I’ll achieve. I have goals and a recorded reference point. After that year I’ll describe what worked, what didn’t and why. If something deserves an earlier update, I’ll write sooner.</p>
+          <p>Stage two began on December 1st, 2026 and runs through November 30th, 2027. I don’t yet know what I’ll achieve. I have goals and a recorded reference point. After that year I’ll describe what worked, what didn’t and why. If something deserves an earlier update, I’ll write sooner.</p>
         )}
         <p class="report-period">{stagePeriod(lang, 2)}</p>
       </div>

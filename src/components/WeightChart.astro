@@ -13,13 +13,13 @@ const labels = lang === "pl" ? {
   title: `Masa ciała, ${range}`,
   desc: "Każdy zapisany pomiar na rzeczywistej osi czasu oraz siedmiodniowa średnia. Pomarańczowy fragment oznacza wakacyjny wzrost.",
   weight: "Masa", bmi: "BMI", summer: "wakacyjny wzrost", goal: "granica BMI 25",
-  note: `${journey.meta.measurementCount} pomiarów do ${snapshotDate}. Najedź, dotknij albo użyj strzałek, aby sprawdzić dowolny dzień. To snapshot trwającej historii, nie zamknięty wynik.`,
+  note: `${journey.meta.measurementCount} pomiarów do ${snapshotDate}. Najedź, dotknij albo użyj strzałek, aby sprawdzić dowolny dzień. To zamknięty zapis pierwszego roku.`,
   explore: "Interaktywny wykres masy. Użyj strzałek w lewo i w prawo, aby przechodzić między pomiarami."
 } : {
   title: `Body weight, ${range}`,
   desc: "Every recorded measurement on its true date and a seven-day average. The orange segment marks the summer rebound.",
   weight: "Weight", bmi: "BMI", summer: "summer rebound", goal: "BMI 25 threshold",
-  note: `${journey.meta.measurementCount} measurements through ${snapshotDate}. Hover, tap or use the arrow keys to inspect any day. This is a snapshot of an ongoing story, not a final result.`,
+  note: `${journey.meta.measurementCount} measurements through ${snapshotDate}. Hover, tap or use the arrow keys to inspect any day. This is the completed record of year one.`,
   explore: "Interactive weight chart. Use the left and right arrow keys to move through measurements."
 };
 const dated = points.map(point => ({ ...point, t: Date.parse(`${point.date}T12:00:00Z`) }));
@@ -70,6 +70,20 @@ const dates = [data[0], ...['2026-02-01','2026-04-01','2026-06-01','2026-08-01',
   </div>
   </div>
   <p class="chart-note">{labels.note}</p>
+  <details class="measurement-details">
+    <summary>{lang === "pl" ? `Dzień po dniu · wszystkie ${points.length} pomiarów` : `Day by day · all ${points.length} measurements`}</summary>
+    <div class="measurement-details-intro">
+      <p>{lang === "pl" ? "365 dni, 321 pomiarów. W 44 dniach nie ma zapisu — nie dopisuję brakujących wartości. Linia łączy zapisane punkty; średnia obejmuje dostępne pomiary z ostatnich 7 dni kalendarzowych." : "365 days, 321 measurements. There is no entry on 44 days; missing values are left blank. The line joins recorded points; the average uses available measurements from the last 7 calendar days."}</p>
+      <a class="editorial-link" href={`${import.meta.env.BASE_URL}data/journey-2025-2026.json`} download>{lang === "pl" ? "Pobierz dane · JSON" : "Download data · JSON"} <span aria-hidden="true">↓</span></a>
+    </div>
+    <div class="measurement-table-scroll" tabindex="0" role="region" aria-label={lang === "pl" ? "Tabela pomiarów masy ciała" : "Body-weight measurement table"}>
+      <table class="measurement-table">
+        <caption class="sr-only">{labels.title}</caption>
+        <thead><tr><th scope="col">{lang === "pl" ? "Data" : "Date"}</th><th scope="col">{labels.weight} · kg</th><th scope="col">BMI</th></tr></thead>
+        <tbody>{points.map(point => <tr><th scope="row"><time datetime={point.date}>{dateLong.format(new Date(`${point.date}T12:00:00Z`))}</time></th><td>{number(point.kg)}</td><td>{number(point.kg / (journey.person.heightCm / 100) ** 2)}</td></tr>)}</tbody>
+      </table>
+    </div>
+  </details>
   <script type="application/json" class="chart-data" set:html={JSON.stringify({ points, labels })}></script>
 </figure>
 

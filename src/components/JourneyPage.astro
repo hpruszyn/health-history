@@ -20,10 +20,10 @@ const currentChange = metric(Math.abs(journey.summary.changeKg));
 const durationDays = journey.summary.durationDays;
 
 const meta = isPL ? {
-  title: "Jak zmieniłem swoje nawyki i zrzuciłem ponad 18 kg — osobista historia",
+  title: "Jak zmieniłem swoje nawyki i zrzuciłem 18 kg — osobista historia",
   description: "Po dwóch nowotworach i narodzinach syna postanowiłem wrócić do formy. Bez restrykcyjnej diety i liczenia kalorii — za to z danymi, małymi zmianami i dużą dawką uporu."
 } : {
-  title: "How I changed my habits and lost more than 18 kg — a personal story",
+  title: "How I changed my habits and lost 18 kg — a personal story",
   description: "After two cancer diagnoses and becoming a father, I decided to rebuild my health and fitness through small, measurable changes."
 };
 
@@ -93,7 +93,7 @@ const checkpoints = [
           <p>{isPL ? "Nie chciałem restrykcyjnej diety." : "I didn’t want a restrictive diet."}</p>
           <p>{isPL ? "Nie chciałem zaczynać od ciężkich treningów." : "I didn’t want to start with hard workouts."}</p>
         </div>
-      <p class="hero-closing">{isPL ? "26 września po raz pierwszy zobaczyłem BMI w normie. To historia tego, co zadziałało u mnie — i dlaczego przekroczenie progu nie kończy pracy." : "On September 26th, I saw a normal-range BMI for the first time. This is the story of what worked for me — and why crossing a threshold does not end the work."}</p>
+      <p class="hero-closing">{isPL ? "Dałem sobie rok na prawidłowe BMI. Ten próg przekroczyłem 26 września, ale pomiary prowadziłem do końca listopada. Oto cały pierwszy rok: małe zmiany, gorsze tygodnie i 18 kg mniej." : "I gave myself a year to reach a normal BMI. I crossed that threshold on September 26th and kept recording through the end of November. This is the whole first year: small changes, bad weeks and 18 kg lost."}</p>
       </div>
 
 
@@ -152,7 +152,7 @@ const checkpoints = [
       <div class="start-date">01.12.2025</div>
       <div class="start-metrics">
         <div><strong>108</strong><span>kg</span></div>
-        <div><strong>29.3</strong><span>BMI</span></div>
+        <div><strong>{metric(29.3)}</strong><span>BMI</span></div>
         <div><strong>192</strong><span>cm</span></div>
       </div>
       <div class="start-text">
@@ -211,14 +211,14 @@ const checkpoints = [
         <h2>{isPL ? "Codzienny feedback" : "Daily feedback"}</h2>
         {isPL ? (
           <>
-            <p>Ważę się codziennie. Dla części osób tak częsty pomiar może być niepotrzebny. Ja go potrzebuję.</p>
+            <p>Starałem się ważyć codziennie. W ciągu roku zapisałem 321 pomiarów. Dla części osób tak częsty pomiar może być niepotrzebny. Mnie pomagał.</p>
             <p>Lubię szybki feedback. Jeśli przez kilka dni widzę wzrost, nie czekam miesiąca, żeby sprawdzić, co się dzieje. Dostaję od siebie wewnętrzny ochrzan i wracam do swoich zasad.</p>
             <blockquote>Dzisiaj jemy mniej.</blockquote>
             <p>W perspektywie pojedynczego dnia masa potrafi mocno falować. Dlatego liczy się zarówno surowy pomiar, jak i kierunek.</p>
           </>
         ) : (
           <>
-            <p>I weigh myself every day. For some people, measuring that often may be unnecessary. I need it.</p>
+            <p>I tried to weigh myself every day. Over the year I recorded 321 measurements. For some people, measuring that often may be unnecessary. It helped me.</p>
             <p>I like fast feedback. If I see a rise for several days, I don’t wait a month to find out what is happening. I give myself an internal telling-off and return to my rules.</p>
             <blockquote>We eat less today.</blockquote>
             <p>Weight can move dramatically within a single day. That is why both the raw measurement and the direction matter.</p>
@@ -299,11 +299,11 @@ const checkpoints = [
     </section>
 
     <section class="stage-one-result">
-      <span class="eyebrow">{isPL ? "Etap 1 · stan na 26.11.2026 · w toku" : "Stage 1 · November 26, 2026 snapshot · ongoing"}</span>
-      <h2>{isPL ? "Próg osiągnięty. Praca trwa." : "Threshold reached. Work ongoing."}</h2>
+      <span class="eyebrow">{isPL ? "Etap 1 · raport roczny · zamknięty" : "Stage 1 · annual report · complete"}</span>
+      <h2>{isPL ? "Rok później. 18 kg mniej." : "One year later. 18 kg lighter."}</h2>
       <div class="result-grid">
         <div><span>{isPL ? "Start" : "Start"}</span><strong>108 kg</strong></div>
-        <div><span>{isPL ? "Stan 26.11" : "Nov 26 snapshot"}</span><strong>{currentWeight} kg</strong></div>
+        <div><span>{isPL ? "Koniec · 30.11.2026" : "Finish · Nov 30, 2026"}</span><strong>{currentWeight} kg</strong></div>
         <div><span>{isPL ? "Zmiana" : "Change"}</span><strong>−{currentChange} kg</strong></div>
         <div><span>{isPL ? "Czas" : "Time"}</span><strong>{durationDays} {isPL ? "dni" : "days"}</strong></div>
       </div>
@@ -314,14 +314,19 @@ const checkpoints = [
         <p>{isPL ? "Nie bez wysiłku. Nie bez gorszych tygodni. Nie bez cofania się." : "Not without effort. Not without bad weeks. Not without moving backwards occasionally."}</p>
         <p class="result-final">{isPL ? "Ale konsekwentnie do przodu." : "But forward over time."}</p>
       </div>
-      <p class="result-context">{isPL ? `26 września po raz pierwszy zobaczyłem 92,0 kg — BMI poniżej 25. Dwa miesiące później ważę ${currentWeight} kg, a BMI wynosi ${metric(journey.summary.currentBmi)}. Etap pierwszy trwa do 30 listopada 2026. Osiągnięcie prawidłowego BMI było ważnym progiem, ale pozostała część tego roku nadal należy do pracy nad wagą i utrzymaniem wyniku. To opis mojego przebiegu, nie ocena innych sposobów leczenia ani decyzji medycznych.` : `On September 26th I first saw 92.0 kg — a BMI below 25. Two months later I weigh ${currentWeight} kg and my BMI is ${metric(journey.summary.currentBmi)}. Stage one continues until November 30th, 2026. Reaching a normal BMI was an important milestone, but the rest of this year is still about weight and maintaining the result. This describes my own route; it is not a judgement of other treatments or medical decisions.`}</p>
+      <p class="result-context">{isPL ? `26 września po raz pierwszy zobaczyłem 92,0 kg — BMI poniżej 25. Rok zamknąłem 30 listopada z masą ${currentWeight} kg i BMI ${metric(journey.summary.currentBmi)}. Cel osiągnąłem przed terminem. Pozostałe tygodnie też były częścią tego etapu: nadal zapisywałem wagę, także wtedy, gdy szła w górę.` : `On September 26th I first saw 92.0 kg — a BMI below 25. I closed the year on November 30th at ${currentWeight} kg and a BMI of ${metric(journey.summary.currentBmi)}. I reached the goal ahead of schedule. The remaining weeks were part of this stage too: I kept recording my weight, including when it went up.`}</p>
+      <div class="annual-afterword">
+        <p class="annual-afterword-label">{isPL ? "Najniższy pomiar ≠ wynik końcowy" : "The lowest reading ≠ the final result"}</p>
+        <p>{isPL ? "24 listopada zobaczyłem 89,5 kg. Sześć dni później — 90,0 kg. W raporcie zostaje ten drugi wynik, bo zamykam cały rok, a nie wybieram najładniejszej liczby z wykresu. Pierwsze zejście poniżej 90 kg nadal jest małą wygraną. Późniejsze pół kilograma jej nie odbiera." : "On November 24th I saw 89.5 kg. Six days later: 90.0 kg. The second number stays in this report because I’m closing a full year, rather than picking the prettiest number on the chart. The first reading below 90 kg is still a small win. Half a kilogram afterwards doesn’t take it away."}</p>
+      </div>
+      <p class="result-context">{isPL ? "To opis mojego przebiegu, nie ocena innych sposobów leczenia ani decyzji medycznych." : "This describes my own experience, not a judgement of other treatments or medical decisions."}</p>
     </section>
 
     <section class="next-stage-preview" id="stage-two">
       <div><span class="eyebrow">{isPL ? "Następny rozdział · od 1.12.2026" : "Next chapter · from Dec 1, 2026"}</span>
       <h2>{isPL ? <>Waga to dopiero<br/><em>pierwszy etap.</em></> : <>Weight is only<br/><em>stage one.</em></>}</h2></div>
-      <div><p>{isPL ? "Pierwszy rok poświęcam wadze i BMI. Drugi potrwa od 1 grudnia 2026 do 30 listopada 2027: wtedy skupię się na pasie, tkance tłuszczowej i sile. Mam już pierwsze pomiary, które posłużą za punkt odniesienia." : "The first year is about weight and BMI. The second runs from December 1st, 2026 to November 30th, 2027: I’ll focus on waist, body fat and strength. I already have measurements to use as a reference."}</p>
-      <a class="editorial-link" href={stageHref(base, lang, 2)}>{isPL ? "Zobacz zapowiedź etapu 2" : "Explore the stage-two preview"} <span aria-hidden="true">↗</span></a></div>
+      <div><p>{isPL ? "Pierwszy rok poświęciłem wadze i BMI. Drugi zaczął się 1 grudnia 2026 i potrwa do 30 listopada 2027. Teraz kierunek to pas, tkanka tłuszczowa i siła. Pomiary z pierwszego etapu są punktem odniesienia — na wnioski z drugiego przyjdzie czas." : "The first year was about weight and BMI. The second began on December 1st, 2026 and runs through November 30th, 2027. The focus is now waist, body fat and strength. Measurements from stage one provide a baseline; conclusions about stage two will come later."}</p>
+      <a class="editorial-link" href={stageHref(base, lang, 2)}>{isPL ? "Przejdź do etapu 2" : "Continue to stage two"} <span aria-hidden="true">↗</span></a></div>
     </section>
 
     <section class="compound-section" id="about">
@@ -331,14 +336,14 @@ const checkpoints = [
           <>
             <p>Jednego dnia prawie nie widać różnicy. Po tygodniu również niewielką. Ale potem mijają miesiące.</p>
             <p>Jedna tabliczka czekolady mniej. Jedna mniejsza porcja. Jeden wieczór bez podjadania. Jeden spacer. Jedno wejście na wagę i szybka korekta, kiedy trend idzie w złą stronę.</p>
-            <p>Żadna z tych rzeczy sama nie zmieniła mojego życia. Ale po kilkuset dniach ważyłem ponad 18 kilogramów mniej.</p>
+            <p>Żadna z tych rzeczy sama nie zmieniła mojego życia. Ale po roku ważyłem 18 kilogramów mniej.</p>
             <blockquote>Nie potrzebowałem idealnego planu. Potrzebowałem wystarczająco dobrych decyzji wykonywanych wystarczająco długo.</blockquote>
           </>
         ) : (
           <>
             <p>You barely notice the difference after one day. Not much after a week either. But then months pass.</p>
             <p>One less chocolate bar. One smaller portion. One evening without snacking. One walk. One weigh-in that makes you correct course before a bad week turns into a bad month.</p>
-            <p>None of those things changed my life on their own. But after hundreds of days, I was more than 18 kilograms lighter.</p>
+            <p>None of those things changed my life on their own. But after a year, I was 18 kilograms lighter.</p>
             <blockquote>I didn’t need a perfect plan. I needed good enough decisions repeated for long enough.</blockquote>
           </>
         )}

@@ -20,9 +20,13 @@ pnpm build
 
 Publiczny zestaw danych znajduje się w `public/data/journey-2025-2026.json`. To wersjonowany, statyczny snapshot zatwierdzonych pomiarów; strona nie łączy się z prywatną bazą danych.
 
-Aktualny snapshot zawiera 318 pomiarów masy od 1 grudnia 2025 do 26 listopada 2026 oraz najnowsze publiczne dane pasa, tkanki tłuszczowej i siły. Najnowszy wynik to 89,5 kg (−18,5 kg), pas 97 cm, 24,5% tkanki tłuszczowej oraz 61 kg × 8 w wyciskaniu. Próg prawidłowego BMI został po raz pierwszy osiągnięty 26 września, ale historia pozostaje otwarta: utrzymanie wyniku i etap siłowy nadal trwają. Strona celowo nie używa fotografii.
+Raport etapu 1 obejmuje pełny rok: **1 grudnia 2025 – 30 listopada 2026** (365 dni kalendarzowych, włącznie z obiema datami). Zawiera 321 rzeczywistych pomiarów z 321 różnych dni; 44 dni nie mają wpisu. Wykres łączy zapisane punkty na rzeczywistej osi czasu. Średnia krocząca uwzględnia dostępne pomiary z ostatnich 7 dni kalendarzowych, bez uzupełniania luk.
 
-Kolejne aktualizacje powinny polegać na wygenerowaniu nowego snapshotu z prywatnej bazy i świadomej aktualizacji narracji, bez wystawiania Supabase publicznie.
+Wynik końcowy: **108 → 90 kg, −18 kg, BMI 29,3 → 24,4**. To pomiar z 30 listopada, nie minimum 89,5 kg z 24 listopada. Pierwsze prawidłowe BMI: 26 września. Wakacyjny wzrost 94,7 → 98,9 kg pozostaje częścią raportu.
+
+Punkt odniesienia dla etapu 2 (1.12.2026–30.11.2027) to ostatnie pomiary sprzed startu: masa 90 kg i tłuszcz 24,6% z 30 listopada, pas 97 cm z 23 listopada oraz wyciskanie 61 kg × 8 z 26 października. Nie są to wyniki etapu drugiego. Reguły celów zachowują datę źródłowego profilu.
+
+Snapshot etapu 1 pozostaje zamknięty. Kolejne dane etapu 2 należy publikować osobno, bez zmieniania wyniku pierwszego roku i bez wystawiania prywatnej bazy Supabase. Obie wersje językowe udostępniają kompletną tabelę pomiarów i pobieranie publicznego JSON. Strona celowo nie używa fotografii.
 
 ## Publikacja
 
