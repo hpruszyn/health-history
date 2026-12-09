@@ -27,7 +27,7 @@ components:
 
 ## North Star
 
-**Dane jako krajobraz.** A bilingual personal journal in which the actual 318-measurement record is the visual subject: a dark opening, a light editorial reading surface, and one coral mark for the summer setback. It documents an ongoing personal journey, not fitness marketing or medical advice.
+**Dane jako krajobraz.** A bilingual personal journal in which the actual 321-measurement record is the visual subject: a dark opening, a light editorial reading surface, and one coral mark for the summer setback. It documents a completed first year and a separate annual continuation, in a personal voice without fitness marketing or medical advice.
 
 The visual language is measured and durable: real lines, dates, axes, whitespace, and short annotations do the storytelling. There are no photos or raster images. Instrument Sans carries the interface and data; Newsreader gives reflective passages a slower voice.
 
@@ -61,8 +61,11 @@ Editorial blocks are mostly square and calm. Links and tooltips use a 4px radius
 ## Components
 
 - **Masthead:** fixed, full-width night surface with light text and a restrained rule. Navigation stays visible while reading. Below 700px, section links occupy a second row with 44px touch targets; the title and language switch stay in the first row. Anchor offsets keep headings below the masthead. The current section uses a coral underline.
-- **Hero landscape:** night surface with the 318-point weight line, a light-blue evidence stroke, explicit axes, and coral summer rebound markers.
+- **Hero landscape:** night surface with the 321-point weight line, a light-blue evidence stroke, explicit axes, and coral summer rebound markers.
+- **One-minute story:** three editorial columns below the hero connect the result, summer setback, and personal lessons to the full narrative. They stack on phones and use the existing typography and rules.
 - **Chart shell:** heading, key, full time axis, and concise note; never turn the chart into a decorative card.
+- **Story moments:** three buttons select the start, summer rebound, and year end. A persistent ring identifies the selected measurement, with a dated explanation and a link into the story. Narrative return links select the matching moment. Controls appear only when JavaScript initializes; narrative anchors remain usable without it.
+- **Reading the chart:** a visible explanation distinguishes 44 missing days from the 321 recorded measurements and defines the seven-calendar-day average. A direct link leads to the native expandable table and JSON download.
 - **Summer chapter:** dark tonal interruption that explains the coral regression in plain language.
 - **Checkpoint route:** editorial milestones connected by a thin rule and circular points.
 - **Annual stage navigation:** two numbered editorial links on the night surface; the current page has a coral rule and `aria-current`. Both full annual ranges remain visible on mobile. Stage 1 runs Dec 1, 2025–Nov 30, 2026; stage 2 runs Dec 1, 2026–Nov 30, 2027. Each has its own page in both languages.
@@ -71,9 +74,15 @@ Editorial blocks are mostly square and calm. Links and tooltips use a 4px radius
 
 ## Do's and Don'ts
 
-Do make the real record the hero; keep the 108kg → 89.5kg, Dec 1 2025 → Nov 26 2026 story honest; use coral sparingly for the rebound; preserve PL/EN clarity; test reduced motion and mobile charts.
+Do make the real record the hero; keep the 108kg → 90kg, Dec 1 2025 → Nov 30 2026 story honest and distinguish the 89.5kg minimum from the final measurement; use coral sparingly for the rebound; preserve PL/EN clarity; test reduced motion and mobile charts.
 
 Don't add stock photography, raster decoration, invented metrics, gamified badges, fitness-marketing language, rounded-card dashboards, hidden gaps, or a second visual theme.
+
+## Finish review — December 9, 2026
+
+Verdict: discovery items 2–4 fit the existing editorial design and give readers a short path through the story, visible data explanations, and two-way navigation between narrative and chart. Reviewed rendered Polish desktop and mobile captures of the summary and selected summer moment. The desktop columns preserve a clear reading order; mobile stacks remain legible, and the moment controls retain three distinct targets. Tooltip placement keeps the first measurement readable within the chart.
+
+Validation: `pnpm check` and `pnpm build`; browser checks of all four language/stage routes at 1440px, 390px, and 320px with no horizontal overflow, broken local anchors, or client errors. Both first-year languages were checked for moment selection, contextual links and returns, chart keyboard controls, all 321 table rows, and JSON access. Summary, methodology, and the native data disclosure were also checked without JavaScript. Captures used reduced motion. This is implementation and visual verification, not a usability study. No raster assets were added or shipped; temporary screenshots are local QA evidence.
 
 ## Finish review — November 27, 2026
 

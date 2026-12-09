@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeroLandscape from "./HeroLandscape.astro";
+import JourneySummary from "./JourneySummary.astro";
 import WeightChart from "./WeightChart.astro";
 import JourneyHeader from "./JourneyHeader.astro";
 import JourneyClosing from "./JourneyClosing.astro";
@@ -71,6 +72,8 @@ const checkpoints = [
         <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 3v13m-5-5 5 5 5-5" /></svg>
       </a>
     </section>
+
+    <JourneySummary lang={lang} />
 
       <div class="hero-deck">
         <div class="hero-intro">
@@ -148,7 +151,7 @@ const checkpoints = [
       </div>
     </section>
 
-    <section class="start-marker">
+    <section class="start-marker" id="story-start">
       <div class="start-date">01.12.2025</div>
       <div class="start-metrics">
         <div><strong>108</strong><span>kg</span></div>
@@ -158,6 +161,7 @@ const checkpoints = [
       <div class="start-text">
         <h2>{isPL ? "Wystarczy." : "Enough."}</h2>
         <p>{isPL ? "108 kg przy moim wzroście oznaczało BMI około 29,3 — jeszcze formalnie nadwagę, ale już bardzo blisko granicy otyłości. Postawiłem sobie cel, który wtedy wydawał mi się ambitny: BMI w normie w maksymalnie rok." : "At my height, 108 kg meant a BMI of about 29.3 — still formally overweight, but very close to the obesity threshold. I set myself a goal that felt ambitious at the time: a normal BMI within one year."}</p>
+        <a class="editorial-link story-chart-link" href="#weight-chart" data-chart-kind="start">{isPL ? "Zobacz początek na wykresie" : "See the starting point on the chart"} <span aria-hidden="true">↓</span></a>
       </div>
     </section>
 
@@ -188,7 +192,7 @@ const checkpoints = [
       </blockquote>
     </section>
 
-    <section class="rules-section">
+    <section class="rules-section" id="rules">
       <div class="section-heading">
         <h2>{isPL ? "Pierwsze zasady" : "The first rules"}</h2>
         <p>{isPL ? "Nie uniwersalna dieta. Pięć prostych ograniczeń, które pasowały do mojego życia." : "Not a universal diet. Five simple constraints that happened to fit my life."}</p>
@@ -235,7 +239,7 @@ const checkpoints = [
       <WeightChart lang={lang} />
     </section>
 
-    <section class="summer-section">
+    <section class="summer-section" id="summer">
       <div class="summer-stat"><strong>{isPL ? "+4,2" : "+4.2"}</strong><span>kg</span></div>
       <div class="summer-copy">
         <h2>{isPL ? "I nic się nie stało." : "And nothing terrible happened."}</h2>
@@ -254,6 +258,7 @@ const checkpoints = [
             <p class="summer-ending">The holidays ended. My normal rules came back. And the weight started moving down again.</p>
           </>
         )}
+        <a class="editorial-link story-chart-link" href="#weight-chart" data-chart-kind="summer-high">{isPL ? "Zobacz wakacyjny wzrost na wykresie" : "See the summer rebound on the chart"} <span aria-hidden="true">↑</span></a>
       </div>
     </section>
 
@@ -298,7 +303,7 @@ const checkpoints = [
       </article>
     </section>
 
-    <section class="stage-one-result">
+    <section class="stage-one-result" id="year-result">
       <span class="eyebrow">{isPL ? "Etap 1 · raport roczny · zamknięty" : "Stage 1 · annual report · complete"}</span>
       <h2>{isPL ? "Rok później. 18 kg mniej." : "One year later. 18 kg lighter."}</h2>
       <div class="result-grid">
@@ -320,6 +325,7 @@ const checkpoints = [
         <p>{isPL ? "24 listopada zobaczyłem 89,5 kg. Sześć dni później — 90,0 kg. W raporcie zostaje ten drugi wynik, bo zamykam cały rok, a nie wybieram najładniejszej liczby z wykresu. Pierwsze zejście poniżej 90 kg nadal jest małą wygraną. Późniejsze pół kilograma jej nie odbiera." : "On November 24th I saw 89.5 kg. Six days later: 90.0 kg. The second number stays in this report because I’m closing a full year, rather than picking the prettiest number on the chart. The first reading below 90 kg is still a small win. Half a kilogram afterwards doesn’t take it away."}</p>
       </div>
       <p class="result-context">{isPL ? "To opis mojego przebiegu, nie ocena innych sposobów leczenia ani decyzji medycznych." : "This describes my own experience, not a judgement of other treatments or medical decisions."}</p>
+      <a class="editorial-link story-chart-link" href="#weight-chart" data-chart-kind="current">{isPL ? "Zobacz koniec roku na wykresie" : "See the end of the year on the chart"} <span aria-hidden="true">↑</span></a>
     </section>
 
     <section class="next-stage-preview" id="stage-two">

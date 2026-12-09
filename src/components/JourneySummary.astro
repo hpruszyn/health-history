@@ -1,0 +1,33 @@
+---
+import journey from "../../public/data/journey-2025-2026.json";
+
+interface Props { lang: "pl" | "en"; }
+const { lang } = Astro.props;
+const isPL = lang === "pl";
+const number = (value: number) => value.toLocaleString(isPL ? "pl-PL" : "en-GB", { maximumFractionDigits: 1 });
+const low = journey.weights.find(point => point.kind === "summer-low")!;
+const high = journey.weights.find(point => point.kind === "summer-high")!;
+const chapters = isPL ? [
+  { title: "Rok i 18 kg mniej", body: `Zacząłem od ${number(journey.summary.startWeightKg)} kg. Po ${journey.summary.durationDays} dniach zamknąłem rok z masą ${number(journey.summary.currentWeightKg)} kg. Bez liczenia kalorii i restrykcyjnej diety; z małymi zmianami powtarzanymi przez cały rok.`, href: "#year-result", link: "Zobacz wynik i jego kontekst" },
+  { title: "Po drodze były wakacje", body: `Z ${number(low.kg)} do ${number(high.kg)} kg. Ten wzrost nie przekreślił wcześniejszej pracy. Po wakacjach wróciłem do swoich zasad, a waga ponownie zaczęła spadać. Gorszy fragment też należy do tej historii.`, href: "#summer", link: "Przeczytaj o wakacyjnym cofnięciu" },
+  { title: "Wystarczająco dobrze, wystarczająco długo", body: "Mniejsze porcje, mniej podjadania, woda zamiast słodkich napojów i codzienny ruch. Pomagały mi proste zasady i częsty feedback. To mój przebieg i moje wnioski — sposób, który pasował do mojego życia.", href: "#rules", link: "Poznaj moje pięć zasad" },
+] : [
+  { title: "One year, 18 kg lighter", body: `I started at ${number(journey.summary.startWeightKg)} kg. After ${journey.summary.durationDays} days, I closed the year at ${number(journey.summary.currentWeightKg)} kg. No calorie counting or restrictive diet; small changes repeated throughout the year.`, href: "#year-result", link: "See the result in context" },
+  { title: "Summer happened along the way", body: `From ${number(low.kg)} to ${number(high.kg)} kg. That rise didn’t erase the work that came before it. After the holidays I returned to my rules and my weight started falling again. The difficult part belongs in this story too.`, href: "#summer", link: "Read about the summer setback" },
+  { title: "Good enough, for long enough", body: "Smaller portions, less snacking, water instead of sweet drinks and everyday movement. Simple rules and frequent feedback helped me. This is my experience and what I learned: an approach that fitted my life.", href: "#rules", link: "Read my five rules" },
+];
+---
+
+<section class="journey-summary" aria-labelledby="summary-title">
+  <div class="summary-heading">
+    <h2 id="summary-title">{isPL ? "Historia w 60 sekund" : "The story in 60 seconds"}</h2>
+    <a class="editorial-link" href="#story">{isPL ? "Czytaj całą historię" : "Read the full story"} <span aria-hidden="true">↓</span></a>
+  </div>
+  <div class="summary-chapters">
+    {chapters.map(chapter => <article>
+      <h3>{chapter.title}</h3>
+      <p>{chapter.body}</p>
+      <a class="summary-link" href={chapter.href}>{chapter.link} <span aria-hidden="true">↗</span></a>
+    </article>)}
+  </div>
+</section>

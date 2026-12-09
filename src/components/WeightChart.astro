@@ -39,18 +39,37 @@ const high = data.find(point => point.kind === 'summer-high')!;
 const rebound = data.filter(point => point.t >= low.t && point.t <= high.t);
 const number = (value: number) => value.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const dates = [data[0], ...['2026-02-01','2026-04-01','2026-06-01','2026-08-01','2026-10-01'].map(date => ({t: Date.parse(`${date}T12:00:00Z`)})), data.at(-1)!];
+const isPL = lang === "pl";
+const missingDays = journey.summary.durationDays - points.length;
+const moments = [
+  { point: data[0], title: isPL ? "Początek" : "The start", href: "#story-start", link: isPL ? "Dlaczego zacząłem" : "Why I started", context: isPL ? "Od tego pomiaru zaczął się rok małych zmian. Dałem sobie rok na BMI w normie." : "This measurement began a year of small changes. I gave myself a year to reach a normal BMI." },
+  { point: high, title: isPL ? "Wakacje" : "Summer", href: "#summer", link: isPL ? "Co stało się na wakacjach" : "What happened over the summer", context: isPL ? `Wzrost o ${number(high.kg - low.kg)} kg od przedwakacyjnego pomiaru ${number(low.kg)} kg. Po wakacjach wróciłem do swoich zasad.` : `Up ${number(high.kg - low.kg)} kg from the pre-holiday reading of ${number(low.kg)} kg. After the holidays I returned to my rules.` },
+  { point: data.at(-1)!, title: isPL ? "Koniec roku" : "Year’s end", href: "#year-result", link: isPL ? "Jak zamknąłem pierwszy rok" : "How I closed the first year", context: isPL ? `Wynik końcowy: ${number(Math.abs(journey.summary.changeKg))} kg mniej. To ostatni zapis roku, nie najniższy pomiar wybrany z wykresu.` : `The final result: ${number(Math.abs(journey.summary.changeKg))} kg lighter. This is the last entry of the year, not the lowest reading picked from the chart.` },
+];
 
 ---
 
-<figure class="chart-shell" data-weight-chart data-height={journey.person.heightCm} data-lang={lang}>
+<figure class="chart-shell" id="weight-chart" data-weight-chart data-height={journey.person.heightCm} data-lang={lang}>
   <figcaption class="chart-heading">
-    <div><h3>{labels.title}</h3><p>{labels.desc}</p></div>
+    <div><h3>{labels.title}</h3><p>{labels.desc}</p><a class="chart-reading-link" href="#chart-reading">{isPL ? "Jak czytać wykres" : "How to read the chart"} <span aria-hidden="true">↓</span></a></div>
     <div class="chart-key" aria-hidden="true">
       <span><i class="key-dot key-dot--raw"></i>{lang === "pl" ? "pomiar" : "measurement"}</span>
       <span><i class="key-line"></i>{lang === "pl" ? "średnia 7 dni" : "7-day average"}</span>
       <span><i class="key-line key-line--rebound"></i>{lang === "pl" ? "regres" : "rebound"}</span>
     </div>
   </figcaption>
+  <div class="chart-moments" hidden>
+    <p>{isPL ? "Momenty historii" : "Moments in the story"}</p>
+    <div class="chart-moment-buttons" role="group" aria-label={isPL ? "Wybierz moment na wykresie" : "Choose a moment on the chart"}>
+      {moments.map(moment => <button type="button" data-chart-moment={moment.point.kind} aria-pressed="false" aria-controls="chart-moment-context"><span>{moment.title}</span><strong>{number(moment.point.kg)} kg</strong></button>)}
+    </div>
+  </div>
+  <div class="chart-moment-context" id="chart-moment-context" aria-live="polite" hidden>
+    {moments.map(moment => <article data-moment-context={moment.point.kind} hidden>
+      <p class="moment-date"><time datetime={moment.point.date}>{dateLong.format(new Date(`${moment.point.date}T12:00:00Z`))}</time> · {number(moment.point.kg)} kg</p>
+      <p>{moment.context} <a href={moment.href}>{moment.link} <span aria-hidden="true">↗</span></a></p>
+    </article>)}
+  </div>
   <div class="chart-scroll"><div class="chart-stage">
     <svg viewBox="0 0 1000 520" role="application" tabindex="0" aria-label={labels.explore}>
       <title>{labels.title}</title><desc>{labels.desc}</desc>
@@ -70,10 +89,15 @@ const dates = [data[0], ...['2026-02-01','2026-04-01','2026-06-01','2026-08-01',
   </div>
   </div>
   <p class="chart-note">{labels.note}</p>
+  <div class="chart-reading" id="chart-reading">
+    <h4>{isPL ? "Jak czytać wykres" : "How to read the chart"}</h4>
+    <p>{isPL ? `${journey.summary.durationDays} dni, ${points.length} pomiarów. W ${missingDays} dniach nie ma zapisu — nie dopisuję brakujących wartości. Cienka linia łączy zapisane punkty; grubsza pokazuje średnią z dostępnych pomiarów z ostatnich 7 dni kalendarzowych. Pomarańczowy odcinek to wakacyjny wzrost.` : `${journey.summary.durationDays} days, ${points.length} measurements. There is no entry on ${missingDays} days; missing values are left blank. The thin line joins recorded points; the thicker line shows the average of available measurements from the last 7 calendar days. The orange segment is the summer rebound.`}</p>
+    <a class="chart-reading-link" href="#all-measurements">{isPL ? "Sprawdź pomiary lub pobierz dane" : "Inspect measurements or download the data"} <span aria-hidden="true">↓</span></a>
+  </div>
   <details class="measurement-details">
-    <summary>{lang === "pl" ? `Dzień po dniu · wszystkie ${points.length} pomiarów` : `Day by day · all ${points.length} measurements`}</summary>
+    <summary id="all-measurements">{isPL ? `Wszystkie pomiary (${points.length}) i pobieranie danych` : `All measurements (${points.length}) and data download`}</summary>
     <div class="measurement-details-intro">
-      <p>{lang === "pl" ? "365 dni, 321 pomiarów. W 44 dniach nie ma zapisu — nie dopisuję brakujących wartości. Linia łączy zapisane punkty; średnia obejmuje dostępne pomiary z ostatnich 7 dni kalendarzowych." : "365 days, 321 measurements. There is no entry on 44 days; missing values are left blank. The line joins recorded points; the average uses available measurements from the last 7 calendar days."}</p>
+      <p>{isPL ? "Każdy zapisany dzień, masa w kilogramach i BMI obliczone dla wzrostu 192 cm. Ten sam zapis jest dostępny w pliku JSON." : "Every recorded day, weight in kilograms and BMI calculated for a height of 192 cm. The same record is available as a JSON file."}</p>
       <a class="editorial-link" href={`${import.meta.env.BASE_URL}data/journey-2025-2026.json`} download>{lang === "pl" ? "Pobierz dane · JSON" : "Download data · JSON"} <span aria-hidden="true">↓</span></a>
     </div>
     <div class="measurement-table-scroll" tabindex="0" role="region" aria-label={lang === "pl" ? "Tabela pomiarów masy ciała" : "Body-weight measurement table"}>
@@ -130,6 +154,16 @@ const dates = [data[0], ...['2026-02-01','2026-04-01','2026-06-01','2026-08-01',
     const cursorLine = svgEl("line", { y1: margin.top, y2: margin.top + height, class: "chart-cursor-line" });
     const cursorDot = svgEl("circle", { r: 8, class: "chart-cursor-dot" });
     cursor.append(cursorLine, cursorDot);
+    const storyMarker = svgEl("circle", { r: 12, class: "chart-story-marker", visibility: "hidden", "aria-hidden": "true" });
+    cursor.before(storyMarker);
+    let selectedIndex: number | undefined;
+    const positionStoryMarker = () => {
+      if (selectedIndex === undefined) return;
+      const point = data[selectedIndex];
+      storyMarker.setAttribute("cx", String(x(point.t)));
+      storyMarker.setAttribute("cy", String(y(point.kg)));
+      storyMarker.setAttribute("visibility", "visible");
+    };
     let activeIndex = data.length - 1;
     const showPoint = (index: number) => {
       activeIndex = Math.max(0, Math.min(data.length - 1, index));
@@ -139,17 +173,36 @@ const dates = [data[0], ...['2026-02-01','2026-04-01','2026-06-01','2026-08-01',
       const bmi = point.kg / Math.pow(heightCm / 100, 2);
       cursor.setAttribute("visibility", "visible");
       tooltip.innerHTML = `<strong>${formatDate(point)}</strong><span>${labels.weight}: ${number(point.kg)} kg</span><span>${labels.bmi}: ${number(bmi)}</span>`;
-      const boxWidth = svg.getBoundingClientRect().width;
+      const box = svg.getBoundingClientRect();
       const half = tooltip.offsetWidth / 2 + 6;
-      tooltip.style.left = `${Math.min(boxWidth - half, Math.max(half, px / geometry().width * boxWidth))}px`;
-      tooltip.style.top = `${Math.max(10, (py / 520) * 100 - 2)}%`;
+      tooltip.style.left = `${Math.min(box.width - half, Math.max(half, px / geometry().width * box.width))}px`;
+      tooltip.style.top = `${Math.max(tooltip.offsetHeight * 1.05 + 6, (py / 520 - 0.02) * box.height)}px`;
       tooltip.classList.add("is-visible");
     };
     const indexFromClientX = (clientX: number) => {
       const box = svg.getBoundingClientRect(); const svgX = ((clientX - box.left) / box.width) * geometry().width;
       return data.reduce((best, point, index) => Math.abs(x(point.t) - svgX) < Math.abs(x(data[best].t) - svgX) ? index : best, 0);
     };
-    svg.addEventListener("chartresize", () => { if (tooltip.classList.contains("is-visible")) showPoint(activeIndex); });
+    const momentButtons = root.querySelectorAll<HTMLButtonElement>("[data-chart-moment]");
+    const momentContext = root.querySelector<HTMLElement>(".chart-moment-context");
+    const selectMoment = (kind: string) => {
+      const index = data.findIndex(point => point.kind === kind);
+      if (index < 0 || !momentContext) return;
+      selectedIndex = index;
+      positionStoryMarker();
+      momentButtons.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.chartMoment === kind)));
+      root.querySelectorAll<HTMLElement>("[data-moment-context]").forEach(context => { context.hidden = context.dataset.momentContext !== kind; });
+      momentContext.hidden = false;
+      showPoint(index);
+    };
+    momentButtons.forEach(button => button.addEventListener("click", () => selectMoment(button.dataset.chartMoment!)));
+    document.querySelectorAll<HTMLAnchorElement>("[data-chart-kind]").forEach(link => link.addEventListener("click", () => selectMoment(link.dataset.chartKind!)));
+    const momentsNav = root.querySelector<HTMLElement>(".chart-moments");
+    if (momentsNav) momentsNav.hidden = false;
+    svg.addEventListener("chartresize", () => {
+      positionStoryMarker();
+      if (tooltip.classList.contains("is-visible")) showPoint(activeIndex);
+    });
     svg.addEventListener("pointermove", (event) => showPoint(indexFromClientX(event.clientX)));
     svg.addEventListener("pointerdown", (event) => showPoint(indexFromClientX(event.clientX)));
     svg.addEventListener("focus", () => showPoint(activeIndex));
